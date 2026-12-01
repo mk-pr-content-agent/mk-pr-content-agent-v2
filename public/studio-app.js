@@ -2668,11 +2668,11 @@ function ApiUsageBar({ refreshTrigger }) {
         className="inline-flex h-[32px] shrink-0 items-center gap-2 rounded-md border-hairline border-line bg-surface px-3 text-[12px] leading-[18px] text-ink hover:bg-surface-subtle transition-colors whitespace-nowrap"
       >
         <span className={`h-2 w-2 rounded-full ${hasKey ? "bg-pass" : "bg-hold"}`} />
-        <span className="font-semibold text-primary">{activeModelMeta.shortName}</span>
+        <span className="font-medium text-ink">{activeModelMeta.shortName}</span>
         <span className="text-line">|</span>
         <span>
           누적 <strong className="font-semibold text-ink">{totalTokens.toLocaleString()}</strong> 토큰 ·{" "}
-          <strong className="font-semibold text-primary">${totalUsd.toFixed(4)}</strong> (약{" "}
+          <strong className="font-semibold text-ink">${totalUsd.toFixed(4)}</strong> (약{" "}
           {totalKrw.toLocaleString()}원)
         </span>
       </button>
@@ -2696,7 +2696,7 @@ function ApiUsageBar({ refreshTrigger }) {
             <div className="rounded-md border-hairline border-primary bg-primary-subtle/40 p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[13px] font-bold text-primary">
-                  🤖 자연스러운 한국어 기사 작성용 AI 모델 선택 (추가 키 없이 즉시 전환)
+                  자연스러운 한국어 기사 작성용 AI 모델 선택 (추가 키 없이 즉시 전환)
                 </span>
                 <span className="rounded bg-primary px-2 py-0.5 text-[11px] font-bold text-surface">
                   현재: {activeModelMeta.shortName}
@@ -2975,7 +2975,7 @@ function App() {
             <h1 className="text-[18px] leading-[26px] font-semibold text-ink whitespace-nowrap shrink-0">
               콘텐츠 작성 에이전트 v2
             </h1>
-            <span className="whitespace-nowrap shrink-0 rounded border-hairline border-pass bg-pass-bg px-2 py-0.5 text-[11px] font-semibold text-pass">
+            <span className="whitespace-nowrap shrink-0 px-1 text-[11px] font-medium text-ink-muted">
               3모드 지원 (기본 최소수정 · 리라이팅 2분할 · 비교기획)
             </span>
           </div>
@@ -2985,7 +2985,7 @@ function App() {
               onClick={() => handleOpenGuideFrom(route)}
               className="inline-flex h-[32px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md border-hairline border-line bg-surface px-3 text-[12px] font-medium text-ink hover:bg-surface-subtle"
             >
-              <span className="text-primary font-bold">ⓘ</span>
+              
               <span>사용 가이드</span>
             </button>
             <ApiUsageBar refreshTrigger={jobsData} />
@@ -3502,7 +3502,7 @@ function NewJobView({ onBack, onOpenGuide, onCreated }) {
               onClick={onOpenGuide}
               className="inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-md border-hairline border-line bg-surface px-3 text-[12px] font-medium text-ink whitespace-nowrap"
             >
-              <span className="text-primary font-bold">ⓘ</span>
+              
               <span>사용 가이드</span>
             </button>
             <ApiUsageBar />
@@ -3530,15 +3530,15 @@ function NewJobView({ onBack, onOpenGuide, onCreated }) {
                   <span className="text-[11px] font-bold text-primary whitespace-nowrap">
                     MODE 01 · 기본 교정
                   </span>
-                  <span className="whitespace-nowrap shrink-0 rounded bg-primary px-2 py-0.5 text-[11px] font-semibold text-surface">
-                    NEW · 원문 교정
+                  <span className="whitespace-nowrap shrink-0 rounded border-hairline border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+                    원문 교정
                   </span>
                 </div>
                 <div className="text-[15px] leading-[22px] font-bold text-ink break-keep">
                   모드 1: 기사식광고 기본 모드 (최소 수정)
                 </div>
                 <p className="text-[12px] leading-[19px] text-ink-muted break-keep">
-                  원문 전체와 수정된 내용을 위아래로 한눈에 비교하며, <span className="text-reject font-semibold underline">빨간줄</span> 교정 문장을 클릭해 원하는 버전으로 바꾸면 <span className="text-pass font-semibold">초록색</span>으로 교체됩니다. 왼쪽 <strong>📌 취재 팩트 메모장</strong>에서 기업정보·매출액을 단락에 추가합니다.
+                  원문 전체와 수정된 내용을 위아래로 한눈에 비교하며, <span className="text-reject font-semibold underline">빨간줄</span> 교정 문장을 클릭해 원하는 버전으로 바꾸면 <span className="text-pass font-semibold">초록색</span>으로 교체됩니다. 왼쪽 <strong>취재 팩트 메모장</strong>에서 기업정보·매출액을 단락에 추가합니다.
                 </p>
               </div>
             </button>
@@ -3557,15 +3557,15 @@ function NewJobView({ onBack, onOpenGuide, onCreated }) {
                   <span className="text-[11px] font-bold text-primary whitespace-nowrap">
                     MODE 02 · 전면 재작성
                   </span>
-                  <span className="whitespace-nowrap shrink-0 rounded bg-[#FEF9C3] border-hairline border-[#EAB308] px-2 py-0.5 text-[11px] font-semibold text-[#854D0E]">
-                    원문·수정본 노란색 비교
+                  <span className="whitespace-nowrap shrink-0 rounded border-hairline border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+                    원문·수정본 비교
                   </span>
                 </div>
                 <div className="text-[15px] leading-[22px] font-bold text-ink break-keep">
                   모드 2: 기사식광고 리라이팅 모드
                 </div>
                 <p className="text-[12px] leading-[19px] text-ink-muted break-keep">
-                  원문 기사를 기반으로 문장 구성을 늘리거나 줄이고 문단 위치를 재배치해 1,200~1,500자 기사식 광고로 재작성합니다. 원문과 재작성본을 비교하며 수정된 구간을 <strong>연한 노란색</strong>으로 하이라이팅합니다.
+                  원문 기사를 기반으로 문장 구성을 늘리거나 줄이고 문단 위치를 재배치해 1,200~1,500자 기사식 광고로 재작성합니다. 원문과 재작성본을 비교하며 수정된 구간을 <strong>연한 파란색</strong>으로 표시합니다.
                 </p>
               </div>
             </button>
@@ -3584,7 +3584,7 @@ function NewJobView({ onBack, onOpenGuide, onCreated }) {
                   <span className="text-[11px] font-bold text-secondary whitespace-nowrap">
                     MODE 03 · 기획 기사
                   </span>
-                  <span className="whitespace-nowrap shrink-0 rounded bg-secondary px-2 py-0.5 text-[11px] font-semibold text-surface">
+                  <span className="whitespace-nowrap shrink-0 rounded border-hairline border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-ink-muted">
                     경쟁사 자동 조사
                   </span>
                 </div>
@@ -3639,7 +3639,7 @@ function NewJobView({ onBack, onOpenGuide, onCreated }) {
           <div className="flex items-center justify-end gap-3 pt-2">
             {submitting && (
               <span className="text-[13px] font-semibold text-primary">
-                ⏳ {stepLabel} (예상 잔여 시간: 약 {remainingSec}초 남음)
+                {stepLabel} (예상 잔여 시간: 약 {remainingSec}초 남음)
               </span>
             )}
             <button
@@ -4879,19 +4879,17 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   title="클릭하여 수정할 문장 버전을 선택하세요"
                   className={`mr-1.5 cursor-pointer rounded px-1.5 py-0.5 transition-colors inline ${
                     isReplaced
-                      ? "bg-pass-bg text-pass font-semibold border-b-2 border-pass"
-                      : "bg-reject-bg text-reject underline decoration-reject decoration-2 font-medium hover:bg-reject-bg/80"
+                      ? "bg-pass-bg text-ink border-b border-pass"
+                      : "text-ink underline decoration-reject/60 decoration-dotted decoration-2 underline-offset-[5px] hover:bg-reject-bg"
                   }`}
                 >
                   {isReplaced && selAlt ? selAlt.text : sent}
                   <span
                     className={`ml-1 inline-flex items-center rounded px-1.5 py-0.2 text-[10px] font-bold align-middle whitespace-nowrap select-none ${
-                      isReplaced
-                        ? "bg-pass text-surface"
-                        : "bg-reject text-surface"
+                      isReplaced ? "border-hairline border-pass bg-surface text-pass" : "border-hairline border-reject bg-surface text-reject"
                     }`}
                   >
-                    {isReplaced ? "✓ 교체됨 ▾" : "✎ 교정 ▾"}
+                    {isReplaced ? "교체됨 ▾" : "교정 ▾"}
                   </span>
                 </span>
 
@@ -4899,7 +4897,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   <div className="my-2.5 rounded-lg border-hairline border-primary bg-surface-subtle p-3 space-y-2 text-[13px] leading-[20px]">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b-hairline border-line pb-1.5">
                       <span className="font-bold text-primary text-[12px]">
-                        ✨ 수정 제안 문장 선택 ({matchedSug.reason})
+                        수정 제안 ({matchedSug.reason})
                       </span>
                       <div className="flex items-center gap-2">
                         {isReplaced && (
@@ -4992,7 +4990,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                             customAltText
                           )
                         }
-                        className="h-[30px] shrink-0 whitespace-nowrap rounded bg-pass px-2.5 text-[11px] font-semibold text-surface"
+                        className="h-[30px] shrink-0 whitespace-nowrap rounded border-hairline border-primary bg-surface px-2.5 text-[11px] font-semibold text-primary"
                       >
                         직접 교체
                       </button>
@@ -5045,7 +5043,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                       ? `클릭 시 오른쪽 리라이팅 단락 ${String(targetMovedIdx + 1).padStart(2, "0")} 위치로 이동합니다`
                       : "오른쪽 화면에서 기사체로 리라이팅된 원문 문장입니다"
                   }
-                  className="inline rounded-sm bg-[#FFF4E5] border-b border-[#F59E0B] text-ink px-1 py-0.5 mr-1.5 cursor-pointer hover:bg-[#FDE68A]/50 transition-colors"
+                  className="inline rounded-sm bg-hold-bg border-b border-hold text-ink px-1 py-0.5 mr-1.5 cursor-pointer hover:bg-surface-subtle transition-colors"
                 >
                   {parts.map((part, pIdx) => {
                     if (!part) return null;
@@ -5063,12 +5061,12 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                     }
                     return <span key={pIdx}>{part}</span>;
                   })}
-                  <span className="ml-1 inline-flex items-center rounded bg-[#B26A00] px-1.5 py-0.2 text-[10px] font-bold text-surface align-middle whitespace-nowrap select-none">
+                  <span className="ml-1 inline-flex items-center rounded border-hairline border-hold bg-surface px-1.5 py-0.2 text-[10px] font-medium text-hold align-middle whitespace-nowrap select-none">
                     {isMovedPara
                       ? `⇄ 단락${String(targetMovedIdx + 1).padStart(2, "0")} 이동·리라이팅`
                       : matchedBodyIdx === 0 && sIdx === 0
-                      ? "✎ 리드문 리라이팅"
-                      : "✎ 리라이팅됨"}
+                      ? "리드문 리라이팅"
+                      : "리라이팅됨"}
                   </span>
                 </span>
               );
@@ -5096,7 +5094,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
               title={`클릭 시 오른쪽 본문 단락 ${String(rIdx + 1).padStart(2, "0")} 위치로 이동합니다`}
               className={`rounded px-1.5 py-0.5 -mx-1.5 cursor-pointer transition-colors ${
                 focusedParaIdx === rIdx
-                  ? "bg-primary-subtle/70 ring-1 ring-primary"
+                  ? "bg-primary-subtle/70"
                   : "hover:bg-surface-subtle"
               }`}
             >
@@ -5116,7 +5114,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
             title={`클릭 시 오른쪽 수정 단락 ${String(rIdx + 1).padStart(2, "0")} 위치로 바로 이동합니다`}
             className={`rounded-md border-hairline p-3 space-y-2 break-keep cursor-pointer transition-colors ${
               focusedParaIdx === rIdx
-                ? "border-primary bg-primary-subtle/40 ring-1 ring-primary"
+                ? "border-primary bg-primary-subtle/40"
                 : "border-line bg-surface hover:border-primary"
             }`}
           >
@@ -5159,10 +5157,10 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
             return (
               <span
                 key={`${paraIdx}-inline-fact-${matchedInlineMemo.id}-${sIdx}`}
-                className="mr-1.5 inline rounded bg-pass-bg text-pass border-b-2 border-pass font-semibold px-1.5 py-0.5 break-keep"
+                className="mr-1.5 inline rounded bg-pass-bg text-ink border-b border-pass px-1.5 py-0.5 break-keep"
               >
-                <span className="mr-1 inline-flex items-center whitespace-nowrap rounded bg-pass px-1.5 py-0.2 text-[10px] font-semibold text-surface select-none">
-                  📌 {matchedInlineMemo.category}
+                <span className="mr-1 inline-flex items-center whitespace-nowrap rounded border-hairline border-pass bg-surface px-1.5 py-0.2 text-[10px] font-medium text-pass select-none">
+                  {matchedInlineMemo.category}
                 </span>
                 <span>{matchedInlineMemo.text}</span>
               </span>
@@ -5195,7 +5193,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
                 }}
                 title="교체된 문장입니다 (클릭 시 왼쪽 원문 위치에서 다른 버전 선택 또는 원문 복원)"
-                className="mr-1.5 cursor-pointer rounded px-1.5 py-0.5 transition-colors inline bg-pass-bg text-pass font-semibold border-b-2 border-pass"
+                className="mr-1.5 cursor-pointer rounded px-1.5 py-0.5 transition-colors inline bg-pass-bg text-ink border-b border-pass"
               >
                 {displayText}
               </span>
@@ -5211,10 +5209,10 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
         {insertedMemosForPara.map((matchedFact) => (
           <span
             key={`${paraIdx}-fact-${matchedFact.id}`}
-            className="mr-1.5 inline rounded bg-pass-bg text-pass border-b-2 border-pass font-semibold px-1.5 py-0.5 break-keep"
+            className="mr-1.5 inline rounded bg-pass-bg text-ink border-b border-pass px-1.5 py-0.5 break-keep"
           >
-            <span className="mr-1 inline-flex items-center whitespace-nowrap rounded bg-pass px-1.5 py-0.2 text-[10px] font-semibold text-surface select-none">
-              📌 {matchedFact.category}
+            <span className="mr-1 inline-flex items-center whitespace-nowrap rounded border-hairline border-pass bg-surface px-1.5 py-0.2 text-[10px] font-medium text-pass select-none">
+              {matchedFact.category}
             </span>
             <span>{matchedFact.text}</span>
           </span>
@@ -5238,7 +5236,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
             return (
               <span
                 key={`${paraIdx}-rw-${sIdx}`}
-                className="inline rounded-sm bg-[#FEF9C3] border-b border-[#EAB308] text-ink px-1 py-0.5 mr-1.5"
+                className="inline rounded-sm bg-info-bg border-b border-info text-ink px-1 py-0.5 mr-1.5"
               >
                 {sent}
               </span>
@@ -5271,8 +5269,8 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
               {resolvedCompanyName || "보도자료 검토 작업"}
             </h1>
             <VerdictBadge verdict={data.job.verdict} />
-            <span className="inline-flex h-[24px] shrink-0 whitespace-nowrap items-center rounded-md border-hairline border-hold bg-hold-bg px-2 text-[12px] font-medium text-hold">
-              네이버 제외 송출 권장 (PRD Q항목)
+            <span className="inline-flex h-[24px] shrink-0 whitespace-nowrap items-center rounded-md border-hairline border-line bg-surface px-2 text-[12px] font-medium text-ink-muted">
+              네이버 제외 송출 권장
             </span>
           </div>
 
@@ -5289,9 +5287,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   onClick={() => handleSwitchModeInDetail(m.id)}
                   className={`h-[28px] whitespace-nowrap shrink-0 rounded px-2.5 text-[12px] font-semibold ${
                     effectiveMode === m.id
-                      ? m.id === "comparative"
-                        ? "bg-secondary text-surface"
-                        : "bg-primary text-surface"
+                      ? "bg-surface text-ink border-hairline border-line"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -5304,7 +5300,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
               onClick={onOpenGuide}
               className="inline-flex h-[32px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md border-hairline border-line bg-surface px-3 text-[12px] font-medium text-ink hover:bg-surface-subtle"
             >
-              <span className="text-primary font-bold">ⓘ</span>
+              
               <span>사용 가이드</span>
             </button>
             <ApiUsageBar refreshTrigger={data} />
@@ -5324,7 +5320,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
         <div className="border-b-hairline border-hold bg-hold-bg px-4 sm:px-6 py-2.5">
           <div className="mx-auto max-w-[1600px] flex flex-wrap items-center justify-between gap-3 text-[12px] text-hold">
             <span className="font-semibold break-keep">
-              ⚠ 보류(HOLD) 알림 — 보도자료 내 수치·성과 증빙 확인 필요 항목이 있습니다.
+              보류 — 보도자료 내 수치·성과 증빙 확인 필요 항목이 있습니다.
             </span>
             <button
               type="button"
@@ -5338,7 +5334,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
       )}
 
       <main className="mx-auto flex flex-col xl:flex-row w-full max-w-[1680px] flex-1 gap-4 xl:gap-0 p-3 sm:p-4 items-stretch xl:items-start">
-        {/* 4. 왼쪽 사이드: 📌 취재 팩트 메모장 (기본 활성) + 단계 진행 타임라인 탭 */}
+        {/* 4. 왼쪽 사이드: 취재 팩트 메모장 (기본 활성) + 단계 진행 타임라인 탭 */}
         {!wideEditorMode && (
           <>
             <aside
@@ -5351,23 +5347,21 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   type="button"
                   onClick={() => setLeftTab("facts")}
                   className={`rounded py-2 px-2 text-[12px] font-bold whitespace-nowrap transition-colors ${
-                    leftTab === "facts"
-                      ? "bg-primary text-surface"
+                    leftTab === "facts" ? "bg-surface text-ink border-hairline border-line"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
-                  📌 취재 팩트 메모장 ({factMemos.length}건)
+                  취재 팩트 메모장 ({factMemos.length}건)
                 </button>
                 <button
                   type="button"
                   onClick={() => setLeftTab("stages")}
                   className={`rounded py-2 px-2 text-[12px] font-semibold whitespace-nowrap transition-colors ${
-                    leftTab === "stages"
-                      ? "bg-primary-subtle text-primary"
+                    leftTab === "stages" ? "bg-surface text-ink border-hairline border-line"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
-                  ⚡ 단계 진행 (S0~S10)
+                  단계 진행 (S0~S10)
                 </button>
               </div>
 
@@ -5376,9 +5370,9 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <h2 className="text-[14px] font-bold text-ink whitespace-nowrap">
-                        📌 취재 팩트 메모장 ({factMemos.length}건)
+                        취재 팩트 메모장 ({factMemos.length}건)
                       </h2>
-                      <span className="rounded bg-hold-bg px-2 py-0.5 text-[10px] font-semibold text-hold whitespace-nowrap">
+                      <span className="rounded bg-surface-subtle px-2 py-0.5 text-[10px] font-medium text-ink-muted whitespace-nowrap">
                         기업정보·매출액 추가
                       </span>
                     </div>
@@ -5420,9 +5414,9 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                         type="button"
                         onClick={handleAddFactMemo}
                         disabled={!newFactInput.trim()}
-                        className="h-[32px] shrink-0 whitespace-nowrap rounded bg-hold px-3 text-[12px] font-semibold text-surface disabled:opacity-50"
+                        className="h-[32px] shrink-0 whitespace-nowrap rounded-md border-hairline border-secondary bg-surface px-3 text-[12px] font-semibold text-secondary hover:bg-secondary-subtle disabled:opacity-40"
                       >
-                        + 매경 문체로 추가
+                        매경 문체로 추가
                       </button>
                     </div>
                   </div>
@@ -5436,7 +5430,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                         <div key={memo.id} className="pt-3 first:pt-0 space-y-2 text-[12px]">
                           <p className="font-medium text-ink leading-[19px] break-keep">{memo.text}</p>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="whitespace-nowrap rounded bg-hold-bg px-2 py-0.5 text-[11px] font-semibold text-hold">
+                            <span className="whitespace-nowrap rounded bg-surface-subtle px-2 py-0.5 text-[11px] font-medium text-ink-muted">
                               {memo.category}
                             </span>
                             {memo.sourceUrl && (
@@ -5483,7 +5477,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                               className={`whitespace-nowrap rounded px-2 py-0.5 text-[11px] font-bold transition-colors ${
                                 memo.inserted
                                   ? "border-hairline border-reject bg-reject-bg text-reject hover:opacity-90"
-                                  : "text-hold hover:underline"
+                                  : "text-primary hover:underline"
                               }`}
                             >
                               {memo.inserted ? "↩ 되돌리기 (반영 취소)" : "본문 반영 →"}
@@ -5526,7 +5520,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                           </span>
                           {isHoldOrCaution ? (
                             <span className="whitespace-nowrap rounded bg-hold-bg px-1.5 py-0.5 text-[10px] font-semibold text-hold">
-                              ⚠ 주의
+                              주의
                             </span>
                           ) : (
                             <span className="text-pass font-bold">✓</span>
@@ -5597,7 +5591,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
             <div className="flex flex-wrap items-center justify-between gap-2 bg-surface-subtle px-4 py-3 border-b-hairline border-line">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-[16px] font-semibold text-ink whitespace-nowrap shrink-0">기사 초안 편집기</h2>
-                <span className="whitespace-nowrap shrink-0 rounded border-hairline border-info bg-info-bg px-2 py-0.5 text-[12px] text-info">
+                <span className="whitespace-nowrap shrink-0 rounded border-hairline border-line bg-surface-subtle px-2 py-0.5 text-[12px] text-ink-muted">
                   {effectiveMode === "minimal"
                     ? "모드 1 · 원문 최소 수정"
                     : effectiveMode === "rewrite"
@@ -5605,12 +5599,12 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                     : "모드 3 · 비교·기획 기사"}
                 </span>
                 {saveFeedback ? (
-                  <span className="whitespace-nowrap shrink-0 rounded border-hairline border-pass bg-pass-bg px-2 py-0.5 text-[11px] font-semibold text-pass">
+                  <span className="whitespace-nowrap shrink-0 px-1 text-[11px] font-medium text-ink-muted">
                     ✓ {saveFeedback}
                   </span>
                 ) : (
-                  <span className="whitespace-nowrap shrink-0 rounded border-hairline border-pass bg-pass-bg px-2 py-0.5 text-[11px] font-semibold text-pass">
-                    ✓ 실시간 자동 저장 중 (뒤로 가기·종료 후에도 작업 유지)
+                  <span className="whitespace-nowrap shrink-0 px-1 text-[11px] font-medium text-ink-muted">
+                    자동 저장됨
                   </span>
                 )}
               </div>
@@ -5643,12 +5637,10 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                         type="button"
                         onClick={() => setShowTitleCandidatesToggle((v) => !v)}
                         className={`inline-flex h-[24px] items-center gap-1 rounded-md border-hairline px-2.5 text-[11px] font-bold transition-colors whitespace-nowrap ${
-                          showTitleCandidatesToggle
-                            ? "border-primary bg-primary text-surface"
-                            : "border-primary bg-primary-subtle text-primary hover:bg-primary hover:text-surface"
+                          showTitleCandidatesToggle ? "border-primary bg-primary-subtle text-primary" : "border-line bg-surface text-ink hover:border-primary hover:text-primary"
                         }`}
                       >
-                        <span>✨ 추천 제목 후보 ({s6Output.titleCandidates.length}종)</span>
+                        <span>추천 제목 후보 ({s6Output.titleCandidates.length}종)</span>
                         <span>{showTitleCandidatesToggle ? "▲ 접기" : "▼ 열기"}</span>
                       </button>
                     )}
@@ -5807,7 +5799,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                 {/* 상단 본문 툴바 (불필요한 중복 버튼을 제거한 1줄 클린 컨트롤 바) */}
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border-hairline border-line bg-surface-subtle px-3 py-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex items-center rounded-md border-hairline border-line bg-surface p-0.5">
+                    <div className="inline-flex items-center rounded-md border-hairline border-line bg-surface-subtle p-0.5">
                       <button
                         type="button"
                         onClick={() => {
@@ -5815,12 +5807,11 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                           setParagraphMode(false);
                         }}
                         className={`h-[28px] rounded px-2.5 text-[12px] font-bold whitespace-nowrap transition-colors ${
-                          !cleanFullView && !paragraphMode
-                            ? "bg-primary text-surface"
+                          !cleanFullView && !paragraphMode ? "bg-surface text-ink border-hairline border-line"
                             : "text-ink-muted hover:text-ink"
                         }`}
                       >
-                        📄 전체 문장 비교 (기본)
+                        전체 문장 비교 (기본)
                       </button>
                       <button
                         type="button"
@@ -5830,23 +5821,21 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                           setIsDirectTyping(false);
                         }}
                         className={`h-[28px] rounded px-2.5 text-[12px] font-bold whitespace-nowrap transition-colors ${
-                          !cleanFullView && paragraphMode
-                            ? "bg-primary text-surface"
+                          !cleanFullView && paragraphMode ? "bg-surface text-ink border-hairline border-line"
                             : "text-ink-muted hover:text-ink"
                         }`}
                       >
-                        📑 문단별 편집
+                        문단별 편집
                       </button>
                       <button
                         type="button"
                         onClick={() => setCleanFullView(true)}
                         className={`h-[28px] rounded px-2.5 text-[12px] font-bold whitespace-nowrap transition-colors ${
-                          cleanFullView
-                            ? "bg-primary text-surface"
+                          cleanFullView ? "bg-surface text-ink border-hairline border-line"
                             : "text-ink-muted hover:text-ink"
                         }`}
                       >
-                        📋 완성본만 보기
+                        완성본만 보기
                       </button>
                     </div>
 
@@ -5873,19 +5862,19 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                             onClick={allApplied ? handleRevertAllSuggestions : handleApplyAllRecommendedSuggestions}
                             className={`inline-flex h-[28px] items-center whitespace-nowrap rounded-md px-2.5 text-[12px] font-bold hover:opacity-90 ${
                               allApplied
-                                ? "border-hairline border-reject bg-reject-bg text-reject"
-                                : "bg-[#F5B041] text-ink"
+                                ? "border-hairline border-line bg-surface text-ink-muted hover:text-ink"
+                                : "border-hairline border-line bg-surface text-ink hover:border-primary hover:text-primary"
                             }`}
                           >
                             {allApplied
                               ? `↩ 교정 일괄 해제 (${appliedCount}/${totalCount})`
-                              : `✓ 권장 교정 일괄 적용 (${appliedCount}/${totalCount})`}
+                              : `권장 교정 일괄 적용 (${appliedCount}/${totalCount})`}
                           </button>
                           {appliedCount > 0 && !allApplied && (
                             <button
                               type="button"
                               onClick={handleRevertAllSuggestions}
-                              className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md border-hairline border-reject bg-surface px-2 text-[11px] font-bold text-reject hover:bg-reject-bg"
+                              className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md border-hairline border-line bg-surface px-2 text-[11px] font-medium text-ink-muted hover:text-ink"
                             >
                               ↩ 일괄 해제
                             </button>
@@ -5905,9 +5894,9 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                     <button
                       type="button"
                       onClick={() => handleQuickCopyRewritten("body")}
-                      className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md bg-pass px-2.5 text-[12px] font-bold text-surface hover:opacity-90"
+                      className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md border-hairline border-secondary bg-surface px-2.5 text-[12px] font-semibold text-secondary hover:bg-secondary-subtle"
                     >
-                      📋 본문 복사
+                      본문 복사
                     </button>
                     <button
                       type="button"
@@ -5921,11 +5910,11 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
 
                 {cleanFullView ? (
                   /* 수정본만 크게 보기 (클린 전문 뷰 + 바로 복사) */
-                  <div className="rounded-lg border-hairline border-primary bg-surface overflow-hidden flex flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b-hairline border-line bg-primary-subtle/50">
+                  <div className="rounded-lg border-hairline border-line bg-surface overflow-hidden flex flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b-hairline border-line bg-surface-subtle">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex h-[24px] items-center rounded bg-primary px-2.5 text-[12px] font-bold text-surface whitespace-nowrap">
-                          📋 수정·리라이팅 완료 기사 전문
+                        <span className="text-[14px] font-semibold text-ink whitespace-nowrap">
+                          수정·리라이팅 완료 기사 전문
                         </span>
                         <span className="text-[12px] text-ink-muted break-keep">
                           태그나 배지 없이 순수 완성된 기사 전문만 한눈에 읽고 바로 복사할 수 있습니다.
@@ -5935,16 +5924,16 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                         <button
                           type="button"
                           onClick={() => handleQuickCopyRewritten("body")}
-                          className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md bg-pass px-3 text-[12px] font-bold text-surface hover:opacity-90"
+                          className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md border-hairline border-secondary bg-surface px-3 text-[12px] font-semibold text-secondary hover:bg-secondary-subtle"
                         >
-                          📋 본문 바로 복사
+                          본문 바로 복사
                         </button>
                         <button
                           type="button"
                           onClick={() => setCleanFullView(false)}
                           className="inline-flex h-[28px] items-center whitespace-nowrap rounded-md border-hairline border-line bg-surface px-2.5 text-[11px] font-semibold text-ink-muted hover:text-ink"
                         >
-                          ◫ 좌우 2분할 화면으로 돌아가기
+                          좌우 2분할 화면으로 돌아가기
                         </button>
                       </div>
                     </div>
@@ -5979,7 +5968,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                       <div className="lg:col-span-5 rounded-lg border-hairline border-line bg-surface-subtle p-4 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <span className="text-[12px] font-bold text-ink">
-                            ✎ 순수 텍스트 원고 직접 편집 / 전체 선택
+                            순수 텍스트 원고 직접 편집 / 전체 선택
                           </span>
                           <button
                             type="button"
@@ -6012,12 +6001,12 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b-hairline border-line bg-surface">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex h-[22px] shrink-0 items-center rounded bg-ink px-2.5 text-[11px] font-bold text-surface whitespace-nowrap">
-                            왼쪽 화면 · 원문 {effectiveMode === "minimal" ? "(교정 표시)" : "보도자료 (리라이팅 구간 표시)"}
+                          <span className="text-[13px] font-semibold text-ink whitespace-nowrap">
+                            원문 {effectiveMode === "minimal" ? "· 교정 제안" : "· 리라이팅 구간"}
                           </span>
                           {effectiveMode === "minimal" ? (
                             <span className="text-[11px] text-ink-muted break-keep">
-                              <strong className="text-reject">빨간줄</strong> 클릭 → <strong className="text-pass">초록색 교체</strong>
+                              점선 문장을 클릭해 교정안 선택
                             </span>
                           ) : (
                             <span className="text-[11px] text-ink-muted break-keep">
@@ -6059,16 +6048,16 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                     </div>
 
                     {/* 오른쪽 화면: 수정 완료된 기사 전문 */}
-                    <div className="flex-1 min-w-0 rounded-lg border-hairline border-primary bg-surface overflow-hidden flex flex-col">
-                      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b-hairline border-line bg-primary-subtle/50">
+                    <div className="flex-1 min-w-0 rounded-lg border-hairline border-line bg-surface overflow-hidden flex flex-col">
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b-hairline border-line bg-surface-subtle">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex h-[22px] items-center rounded bg-primary px-2.5 text-[11px] font-bold text-surface whitespace-nowrap">
-                            오른쪽 화면 · 수정 완료된 기사 전문
+                          <span className="text-[13px] font-semibold text-ink whitespace-nowrap">
+                            수정본
                           </span>
                           <span className="text-[11px] text-ink-muted whitespace-nowrap">
                             {effectiveMode === "minimal"
                               ? "교정 선택 문장만 초록색 반영"
-                              : "리라이팅·재배치 문장 노란색 표시"}
+                              : "리라이팅된 문장은 파란색으로 표시"}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -6078,11 +6067,11 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                               onClick={() => setIsDirectTyping((v) => !v)}
                               className={`inline-flex h-[22px] items-center whitespace-nowrap rounded border-hairline px-2 text-[11px] font-semibold transition-colors ${
                                 isDirectTyping
-                                  ? "border-primary bg-primary text-surface"
+                                  ? "border-primary bg-primary-subtle text-primary"
                                   : "border-line bg-surface text-ink hover:border-primary hover:text-primary"
                               }`}
                             >
-                              {isDirectTyping ? "✓ 직접 편집 완료" : "✎ 직접 타이핑 편집"}
+                              {isDirectTyping ? "편집 완료" : "직접 편집"}
                             </button>
                           )}
                           <span
@@ -6110,7 +6099,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                                 className="w-full rounded-md border-hairline border-line bg-surface p-4 text-[15px] leading-[28px] text-ink"
                               />
                               <p className="text-[11px] text-ink-muted">
-                                💡 빈 줄(Enter 2번)로 문단이 구분됩니다.
+                                빈 줄(Enter 2번)로 문단이 구분됩니다.
                               </p>
                             </div>
                           ) : (
@@ -6121,7 +6110,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                                   id={`body-para-${idx}`}
                                   className={`leading-[28px] rounded px-1.5 py-0.5 -mx-1.5 transition-colors ${
                                     focusedParaIdx === idx
-                                      ? "bg-primary-subtle ring-2 ring-primary"
+                                      ? "bg-primary-subtle"
                                       : ""
                                   }`}
                                 >
@@ -6144,7 +6133,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                               key={idx}
                               className={`rounded-md border-hairline p-3 space-y-2 transition-colors ${
                                 focusedParaIdx === idx
-                                  ? "border-primary bg-primary-subtle/50 ring-2 ring-primary"
+                                  ? "border-primary bg-primary-subtle/50"
                                   : "border-line bg-surface-subtle/50"
                               }`}
                             >
@@ -6180,7 +6169,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
 
                               <details className="group">
                                 <summary className="cursor-pointer text-[11px] font-medium text-ink-muted hover:text-primary select-none">
-                                  ✎ 단락 {String(idx + 1).padStart(2, "0")} 직접 타이핑 편집 열기
+                                  단락 {String(idx + 1).padStart(2, "0")} 직접 타이핑 편집 열기
                                 </summary>
                                 <textarea
                                   rows={3}
@@ -6341,7 +6330,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                       onClick={() => handleCopyCms("full")}
                       className="h-[36px] shrink-0 whitespace-nowrap rounded-md bg-primary px-4 text-[13px] font-semibold text-surface"
                     >
-                      📋 CMS용 전체 복사
+                      CMS용 전체 복사
                     </button>
                     <button
                       type="button"
@@ -6376,7 +6365,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
           </div>
         </section>
 
-        {/* 오른쪽 사이드: 상단 규정리포트/증빙/출처 + 오른쪽 하단 💬 AI 채팅으로 기사 수정 */}
+        {/* 오른쪽 사이드: 상단 규정리포트/증빙/출처 + 오른쪽 하단 AI 수정 요청 */}
         {!wideEditorMode && (
           <>
             {/* 중앙 편집기 ↔ 오른쪽 사이드바 사이 너비 조절 핸들 */}
@@ -6456,9 +6445,9 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                               <button
                                 type="button"
                                 onClick={() => handleAutoFixRule(f.rule_id, mText)}
-                                className="whitespace-nowrap rounded bg-primary px-2 py-0.5 text-[11px] font-semibold text-surface"
+                                className="whitespace-nowrap rounded border-hairline border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-ink hover:border-primary hover:text-primary"
                               >
-                                ⚡ 원클릭 자동 교정
+                                자동 교정
                               </button>
                             </div>
                           </div>
@@ -6520,13 +6509,13 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
               </div>
             </div>
 
-            {/* 2. 오른쪽 하단 고정 패널: 💬 AI 채팅으로 기사 수정 */}
-            <div className="rounded-lg border-hairline border-primary bg-surface p-3.5 space-y-2.5">
+            {/* 2. 오른쪽 하단 고정 패널: AI 수정 요청 */}
+            <div className="rounded-lg border-hairline border-line bg-surface p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-[22px] items-center whitespace-nowrap rounded bg-primary px-2 text-[11px] font-bold text-surface">
-                  💬 AI 채팅으로 기사 수정
+                <span className="text-[13px] font-semibold text-ink whitespace-nowrap">
+                  AI 수정 요청
                 </span>
-                <span className="text-[10px] font-semibold text-primary whitespace-nowrap">
+                <span className="text-[11px] text-ink-muted whitespace-nowrap">
                   {AVAILABLE_AI_MODELS.find((m) => m.id === getSelectedAiModel())?.shortName || "Claude Sonnet 4.6"}
                 </span>
               </div>
@@ -6569,7 +6558,7 @@ function JobDetailView({ data, onBack, onOpenGuide, onUpdate }) {
                   type="button"
                   disabled={chatLoading || !chatInput.trim()}
                   onClick={() => handleChatEdit()}
-                  className="h-[32px] shrink-0 whitespace-nowrap rounded bg-primary px-3 text-[11px] font-semibold text-surface disabled:opacity-50"
+                  className="h-[32px] shrink-0 whitespace-nowrap rounded border-hairline border-primary bg-surface px-3 text-[11px] font-semibold text-primary disabled:opacity-40"
                 >
                   {chatLoading ? "수정 중..." : "적용"}
                 </button>
